@@ -23,7 +23,7 @@ Currently building hands-on cloud & distributed-systems lab environments at Pori
 
 ## Technical Writing — *The Backend Diaries*
 
-Linux networking, four parts, from the kernel primitives up:
+Linux networking, four parts, from the kernel to internet:
 
 - [Part 1 — Namespaces and Virtual Interfaces](https://imehboob.medium.com/linux-networking-your-hands-on-guide-to-understand-how-docker-works-part-1-fbf2b6cef06f)
 - [Part 2 — veth Pairs and Host Routing](https://imehboob.medium.com/linux-networking-communication-from-namespace-to-host-through-virtual-ethernet-part-2-a661521c9b5d)
