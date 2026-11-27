@@ -1,0 +1,124 @@
+name: Update Latest Post
+
+# Fetches the Medium RSS feed and rewrites the "Latest Post" link in
+# README.md so it always points at the most recent article. Runs on a
+# schedule (every 6 hours) and on manual dispatch.
+#
+# The README marks the managed line with HTML comments:
+#   <!-- medium-latest-post:start -->
+#   ...link...
+#   <!-- medium-latest-post:end -->
+# Everything between the markers is rewritten; the rest of the file is
+# left untouched.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"   # every 6 hours
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Update latest post link
+        env:
+          MEDIUM_USERNAME: imehboob
+        run: |
+          set -euo pipefail
+
+          FEED="https://medium.com/feed/@${MEDIUM_USERNAME}"
+          SCRIPT="fetch-latest-post.py"
+
+          cat > "$SCRIPT" <<'PY'
+          import os
+          import re
+          import sys
+          import urllib.request
+
+          FEED = os.environ["FEED"]
+
+          req = urllib.request.Request(
+              FEED,
+              headers={"User-Agent": "Mozilla/5.0 (compatible; GitHub Action)"},
+          )
+          xml = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+
+          item = re.search(r"<item>(.*?)</item>", xml, re.S)
+          if not item:
+              sys.exit("No <item> found in feed")
+
+          block = item.group(1)
+
+          title = re.search(r"<title><!\[CDATA\[(.*?)\]\]></title>", block, re.S)
+          link = re.search(r"<link>(.*?)</link>", block, re.S)
+          if not title or not link:
+              sys.exit("Could not parse title/link from feed item")
+
+          title = " ".join(title.group(1).split())
+          url = link.group(1).strip()
+
+          # Strip Medium's RSS tracking query string.
+          url = re.sub(r"\?.*$", "", url)
+
+          # Escape for markdown link text.
+          title = title.replace("[", r"\[").replace("]", r"\]")
+
+          print(f"title={title}")
+          print(f"url={url}")
+
+          with open("latest-post.txt", "w", encoding="utf-8") as fh:
+              fh.write(f"[{title}]({url})")
+          PY
+
+          FEED="$FEED" python3 "$SCRIPT"
+
+          NEW_LINE="$(cat latest-post.txt)"
+          rm -f "$SCRIPT" latest-post.txt
+
+          python3 - "$NEW_LINE" <<'PY'
+          import re
+          import sys
+
+          new_line = sys.argv[1]
+          path = "README.md"
+
+          with open(path, encoding="utf-8") as fh:
+              content = fh.read()
+
+          pattern = re.compile(
+              r"(<!-- medium-latest-post:start -->\n).*?(\n<!-- medium-latest-post:end -->)",
+              re.S,
+          )
+
+          if not pattern.search(content):
+              sys.exit("Markers not found in README.md")
+
+          updated = pattern.sub(
+              lambda m: m.group(1) + new_line + m.group(2), content, count=1
+          )
+
+          if updated != content:
+              with open(path, "w", encoding="utf-8") as fh:
+                  fh.write(updated)
+              print("README.md updated")
+          else:
+              print("README.md already up to date")
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --staged --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "docs: update latest Medium post link"
+            git push
+          fi

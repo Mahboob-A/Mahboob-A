@@ -32,7 +32,9 @@ Linux networking, four parts, from the kernel to internet:
 
 ### Latest Post
 
+<!-- medium-latest-post:start -->
 [Backup, Restore, and Disaster Recovery in PostgreSQL: The Complete Guide | Part 6](https://imehboob.medium.com/backup-restore-and-disaster-recovery-in-postgresql-the-complete-guide-part-6-045e5cbba27f)
+<!-- medium-latest-post:end -->
 
 ## Current Engineering Focus
 
