@@ -30,7 +30,7 @@ Linux networking, four parts, from the kernel primitives up:
 - [Part 3 — Bridges and Default Gateways](https://imehboob.medium.com/linux-networking-bridge-and-default-gateway-for-one-way-outbound-communication-part-3-32e3ba1c9a84)
 - [Part 4 — SNAT/MASQUERADE and Packet Forwarding](https://imehboob.medium.com/linux-networking-snat-and-packet-forwarding-to-connect-to-internet-from-namespace-part-4-558a505794bd)
 
-### My Latest Post
+### Latest Post
 
 [![Latest Medium post](https://github-readme-medium.vercel.app/?username=imehboob)](https://medium.com/@imehboob)
 
