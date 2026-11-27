@@ -1,8 +1,8 @@
 # Mahboob Alam
 
-**Systems & Backend Infrastructure Engineer** — Go · Linux internals · AWS · Distributed systems.
+**Systems & Backend Infrastructure Engineer** — Go · Linux · AWS · Distributed Systems.
 
-Currently building hands-on cloud & distributed-systems lab environments at Poridhi.io. Previously led backend infrastructure at NexBell Inc. — zero-downtime auth migration, 35% AWS cost reduction, 17% MySQL latency reduction across 50+ deployments.
+Currently building hands-on cloud & distributed-systems lab environments at Poridhi.io. Previously backend engineering at NexBell Inc., where a zero-downtime auth migration cut AWS cost by 35% and MySQL latency by 17% across 50+ deployments.
 
 [Portfolio](https://mahboob.engineer) · [LinkedIn](https://linkedin.com/in/i-mahboob-alam) · [Writing](https://medium.com/@imehboob) · [Email](mailto:connect.mahboobalam@gmail.com)
 
@@ -30,25 +30,10 @@ Linux networking, four parts, from the kernel primitives up:
 - [Part 3 — Bridges and Default Gateways](https://imehboob.medium.com/linux-networking-bridge-and-default-gateway-for-one-way-outbound-communication-part-3-32e3ba1c9a84)
 - [Part 4 — SNAT/MASQUERADE and Packet Forwarding](https://imehboob.medium.com/linux-networking-snat-and-packet-forwarding-to-connect-to-internet-from-namespace-part-4-558a505794bd)
 
+[![Latest Medium post](https://github-readme-medium.vercel.app/?username=imehboob)](https://medium.com/@imehboob)
+
 ## Current Engineering Focus
 
 - Hardening rootless Go/Linux sandboxing and daemon concurrency control in Safebox
 - Cloud-native runtime isolation for autonomous AI coding agents
 - Kubernetes and AWS infrastructure backing distributed-systems lab environments
-
-## GitHub Analytics
-
-<table>
-  <tr>
-    <td>
-      <a href="https://github.com/Mahboob-A">
-        <img src="https://api.vaunt.dev/v1/github/entities/Mahboob-A/contributions?format=svg" width="350" title="Includes public contributions" alt="GitHub contributions graph" />
-      </a>
-    </td>
-    <td>
-      <img src="https://raw.githubusercontent.com/Mahboob-A/Mahboob-A/main/dist/nightcoding.gif" width="350" alt="Night coding" />
-    </td>
-  </tr>
-</table>
-
-[![Latest Medium post](https://github-readme-medium.vercel.app/?username=imehboob)](https://medium.com/@imehboob)
