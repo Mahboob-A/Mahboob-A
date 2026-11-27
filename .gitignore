@@ -1,0 +1,5 @@
+# Generated profile assets — the snake animation, ocean GIF, and daily.dev
+# devcard are no longer rendered in README.md, so their generators and
+# outputs are removed. Ignore them in case a local run recreates them.
+dist/
+devcard.png
