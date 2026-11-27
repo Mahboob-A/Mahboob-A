@@ -2,7 +2,7 @@
 
 **Systems & Backend Infra** — Go · Linux · AWS · Distributed Systems
 
-Currently building hands-on cloud & distributed-systems lab environments at Poridhi.io. Previously backend engineering at NexBell Inc., where a zero-downtime auth migration cut AWS cost by 35% and MySQL latency by 17% across 50+ deployments.
+Currently building hands-on cloud & distributed-systems lab environments at Poridhi.io. Previously backend engineering at NexBell Inc., where a zero-downtime auth migration, cut AWS cost by 35% and MySQL latency by 17% across 50+ deployments.
 
 [Portfolio](https://mahboob.engineer) · [LinkedIn](https://linkedin.com/in/i-mahboob-alam) · [Writing](https://medium.com/@imehboob) · [Email](mailto:connect.mahboobalam@gmail.com)
 
