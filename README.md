@@ -1,6 +1,6 @@
 # Mahboob Alam
 
-**Systems & Backend Infra Engineer** — Go · Linux · AWS · Distributed Systems
+**Systems & Backend Infra** — Go · Linux · AWS · Distributed Systems
 
 Currently building hands-on cloud & distributed-systems lab environments at Poridhi.io. Previously backend engineering at NexBell Inc., where a zero-downtime auth migration cut AWS cost by 35% and MySQL latency by 17% across 50+ deployments.
 
